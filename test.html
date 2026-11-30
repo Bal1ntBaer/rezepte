@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schubladisiertes Malaz</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Recipe",
+  "name": "Schubladisiertes Malaz",
+  "author": {
+    "@type": "Person",
+    "name": "Meine Rezeptsammlung"
+  },
+  "recipeYield": "4",
+  "recipeIngredient": [
+    "1x Malaz",
+    "3x Matzi"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Man nehme ein Malaz"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Zieht es aus"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Zieht es an"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Legt es ins Bett"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Fertig"
+    }
+  ]
+}
+</script>
+<script>
+/* Ein einziger Button mit passender Aktion je Betriebssystem:
+   Android: Bring!-Deeplink nach aktivem Fingertipp.
+   iPhone/iPad: natives Teilen-Menü mit der Rezept-URL;
+   dort Bring! auswählen (dieser Weg hat beim iPhone-Import funktioniert).
+*/
+var bringLink = "https://api.getbring.com/rest/bringrecipes/deeplink?url=https%3A%2F%2Fbal1ntbaer.github.io%2Frezepte%2Ftest.html&source=web";
+
+function inBringUebernehmen() {
+    var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+        var shareData = {
+            title: "Schubladisiertes Malaz",
+            text: "Rezept in Bring! übernehmen",
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+            navigator.share(shareData).catch(function (error) {
+                // Ein Abbruch durch den Benutzer ist kein technischer Fehler.
+                console.log("Teilen abgebrochen:", error);
+            });
+        } else {
+            alert("Bitte im Browser das Teilen-Symbol verwenden und Bring! auswählen.");
+        }
+        return;
+    }
+
+    // Auf Android den Deeplink nur nach dem bewussten Fingertipp öffnen.
+    window.location.href = bringLink;
+}
+</script>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 0 18px;
+    color: #222;
+}
+button, a.aktion {
+    display: inline-block;
+    font-size: 17px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #176b45;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+.hinweis {
+    background: #f1f5f2;
+    padding: 14px;
+    border-radius: 9px;
+}
+</style>
+</head>
+<body>
+<h1>Schubladisiertes Malaz</h1>
+<p>Portionen: 4</p>
+
+<div class="hinweis">
+    <p>Tippe auf den Button, um das Rezept an Bring! zu übergeben.</p>
+    <button type="button" onclick="inBringUebernehmen()">In Bring! übernehmen</button>
+    <p><small>Auf dem iPhone öffnet sich das Teilen-Menü. Wähle dort Bring! aus. Auf Android wird Bring! direkt über den Import-Link geöffnet.</small></p>
+</div>
+
+<h3>Hauptzutaten</h3>
+<ul>
+<li>1x Malaz</li>
+<li>3x Matzi</li>
+</ul>
+
+<p>Man nehme ein Malaz</p>
+<p>Zieht es aus</p>
+<p>Zieht es an</p>
+<p>Legt es ins Bett</p>
+<p>Fertig</p>
+</body>
+</html>
