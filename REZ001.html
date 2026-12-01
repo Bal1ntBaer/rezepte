@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+
+<head>
+    <!--Umlaute ä, ö, ü ermöglichen--> 
+    <meta charset="UTF-8">      
+
+    <!--Richtig skalieren auf dem Handy-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!--Farbe Browseroberfläche-->
+    <meta name="theme-color" content="#f7f6f1">
+
+    <!--Titel im BroswerTab => als Funktionsplatzhalter-->
+    <title>Kritharaki - OnePot</title>
+
+    <!--Hinterlegung Rezeptdaten in einem Bring! Lesbaren Format-->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Recipe",
+  "name": "Kritharaki - OnePot",
+  "author": {
+    "@type": "Person",
+    "name": "Meine Rezeptsammlung"
+  },
+  "recipeYield": "3",
+  "recipeIngredient": [
+    "250 g Kritharaki",
+    "300 g Hackfleisch",
+    "1 Stück Zwiebel",
+    "3 Stück Knoblauchzehen",
+    "4 EL Ajvar",
+    "150 g Naturjoghurt",
+    "300 mL Gemüsebrühe",
+    "200 mL Rahm",
+    "1 Stück Peperoni",
+    "200 g Feta-Käse",
+    "Salz",
+    "Pfeffer",
+    "Paprikapulver",
+    "mediterrane Kräuter",
+    "etwas Olivenöl zum Braten"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Zwiebeln würfeln, Knoblauch hacken, mit Hackfleisch und wenig Olivenöl anbraten bis Hackfleisch braun ist. Anschliessend Hitze reduzieren und Ajvar zugeben."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Naturjoghurt, Gemüsebrühe, Rahm hinzugeben. Sauce mit Salz, Pfeffer, mediterranen Kräutern und Paprikapulver abschmecken."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Kritharaki zugeben und bei mittlerer Temperatur köcheln bis Nudeln gar sind. Paralell Peperoni und Feta klein schneiden."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Sobald Nudeln gar sind Peperoni und Feta kurz auf höherer Temperatur unterrühren."
+    }
+  ]
+}
+    </script>
+
+<script>
+    const bringLink = "https://api.getbring.com/rest/bringrecipes/deeplink?url=https%3A%2F%2Fbal1ntbaer.github.io%2Frezepte%2FREZ001.html&source=web";
+
+    function inBringUebernehmen() {
+        window.location.href = bringLink;
+    }
+</script>
+
+<!--Hier wird alles gestaltet; beginn CSS Umgebung: Kommentieren mit /*...*/-->
+    <style>
+
+        /*Festlegen Farbpalette*/
+        :root {
+            --green: #286447;
+            --green-dark: #1e4d36;
+            --green-light: #e8f0e9;
+            --background: #f7f6f1;
+            --surface: #ffffff;
+            --text: #292d29;
+            --muted: #747b73;
+            --border: #e8e8e1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /*Allgemeine Erscheinungsbild definieren*/
+        body {
+            /*Aussenabstand*/
+            margin: 0;
+
+            /*Hintergrundfarbe*/
+            background: var(--background);
+            
+            /*Schriftfarbe*/
+            color: var(--text);
+            
+            /*Schriftart*/
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            
+            /*Abstand zwischen Textzeilen*/
+            line-height: 1.65;
+        }
+
+        /*Festlegen Breite Rezeptseite*/
+        .seite {
+            /*nutzen der verfügbaren Breite*/
+            width: 100%;
+            /*maximale Weite für grosse Bildschrime*/
+            max-width: 760px;
+            /*Inhalt zentrieren*/
+            margin: 0 auto;
+            /*Innenabstände*/
+            padding: 24px 18px 60px;
+        }
+
+        .kopf {
+            padding: 34px 26px;
+            background: var(--green);
+            color: white;
+            border-radius: 22px;
+            margin-bottom: 20px;
+        }
+
+        .kopf-kicker {
+            margin: 0 0 8px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 7vw, 46px);
+            line-height: 1.12;
+            font-weight: 500;
+        }
+
+        .portionen {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .bring-box {
+            padding: 20px;
+            margin-bottom: 20px;
+            background: var(--green-light);
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .bring-box p {
+            margin: 0 0 14px;
+            font-size: 14px;
+            color: var(--green-dark);
+        }
+
+        .bring-button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            font-size: 17px;
+            font-weight: 650;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .bring-button:active {
+            background: var(--green-dark);
+            transform: scale(0.99);
+        }
+
+        .bring-hinweis {
+            display: block;
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .abschnitt {
+            padding: 24px;
+            margin-top: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        h2 {
+            margin: 0 0 20px;
+            color: var(--green-dark);
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        h3 {
+            margin: 22px 0 8px;
+            color: var(--green);
+            font-size: 16px;
+        }
+
+        h3:first-child {
+            margin-top: 0;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        li {
+            padding: 5px 0 5px 4px;
+        }
+
+        li::marker {
+            color: var(--green);
+        }
+
+        .zubereitung p {
+            position: relative;
+            margin: 0;
+            padding: 0 0 20px 18px;
+            border-left: 2px solid var(--green-light);
+        }
+
+        .zubereitung p:last-child {
+            padding-bottom: 0;
+            border-left-color: transparent;
+        }
+
+        .fuss {
+            padding: 28px 0 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .seite {
+                padding-top: 42px;
+            }
+
+            .kopf {
+                padding: 44px 38px;
+            }
+
+            .abschnitt {
+                padding: 30px 34px;
+            }
+
+            .bring-button {
+                display: inline-block;
+                width: auto;
+                min-width: 260px;
+            }
+        }
+
+        .portionen-steuerung {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 20px;
+}
+
+.portionen-steuerung button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#portionen-auswahl {
+    font-size: 22px;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+}
+    </style>
+</head>
+
+<body>
+    <main class="seite">
+
+        <header class="kopf">
+            <p class="kopf-kicker">Aus meiner Rezeptsammlung</p>
+            <h1>Kritharaki - OnePot</h1>
+            <span class="portionen">
+                <span id="portionen-wert">3</span> Portionen
+            </span>
+        </header>
+
+        
+
+            <button
+    class="bring-button"
+    type="button"
+    onclick="inBringUebernehmen()">
+    In Bring! übernehmen
+</button>
+
+        <section class="abschnitt">
+    <h2>Zutaten</h2>
+
+    <div class="portionen-steuerung">
+        <button type="button" onclick="portionenAendern(-1)">−</button>
+        <span id="portionen-auswahl">3</span>
+        <button type="button" onclick="portionenAendern(1)">+</button>
+    </div>
+
+    <ul id="zutaten-liste">
+<li>250 g Kritharaki</li>
+<li>300 g Hackfleisch</li>
+<li>1 Stück Zwiebel</li>
+<li>3 Stück Knoblauchzehen</li>
+<li>4 EL Ajvar</li>
+<li>150 g Naturjoghurt</li>
+<li>300 mL Gemüsebrühe</li>
+<li>200 mL Rahm</li>
+<li>1 Stück Peperoni</li>
+<li>200 g Feta-Käse</li>
+<li>Salz</li>
+<li>Pfeffer</li>
+<li>Paprikapulver</li>
+<li>mediterrane Kräuter</li>
+<li>etwas Olivenöl zum Braten</li>
+</ul>
+</section>
+
+        <section class="abschnitt zubereitung">
+            <h2>Zubereitung</h2>
+            <p>Zwiebeln würfeln, Knoblauch hacken, mit Hackfleisch und wenig Olivenöl anbraten bis Hackfleisch braun ist. Anschliessend Hitze reduzieren und Ajvar zugeben.</p>
+<p>Naturjoghurt, Gemüsebrühe, Rahm hinzugeben. Sauce mit Salz, Pfeffer, mediterranen Kräutern und Paprikapulver abschmecken.</p>
+<p>Kritharaki zugeben und bei mittlerer Temperatur köcheln bis Nudeln gar sind. Paralell Peperoni und Feta klein schneiden.</p>
+<p>Sobald Nudeln gar sind Peperoni und Feta kurz auf höherer Temperatur unterrühren.</p>
+        </section>
+
+        <footer class="fuss">
+            Aus meiner Rezeptsammlung
+        </footer>
+
+    </main>
+
+    <script>
+const rezeptDaten = {"basisPortionen": 3.0, "zutaten": [{"menge": 250.0, "mengeText": "", "einheit": "g", "zutat": "Kritharaki"}, {"menge": 300.0, "mengeText": "", "einheit": "g", "zutat": "Hackfleisch"}, {"menge": 1.0, "mengeText": "", "einheit": "Stück", "zutat": "Zwiebel"}, {"menge": 3.0, "mengeText": "", "einheit": "Stück", "zutat": "Knoblauchzehen"}, {"menge": 4.0, "mengeText": "", "einheit": "EL", "zutat": "Ajvar"}, {"menge": 150.0, "mengeText": "", "einheit": "g", "zutat": "Naturjoghurt"}, {"menge": 300.0, "mengeText": "", "einheit": "mL", "zutat": "Gemüsebrühe"}, {"menge": 200.0, "mengeText": "", "einheit": "mL", "zutat": "Rahm"}, {"menge": 1.0, "mengeText": "", "einheit": "Stück", "zutat": "Peperoni"}, {"menge": 200.0, "mengeText": "", "einheit": "g", "zutat": "Feta-Käse"}, {"menge": null, "mengeText": "", "einheit": "", "zutat": "Salz"}, {"menge": null, "mengeText": "", "einheit": "", "zutat": "Pfeffer"}, {"menge": null, "mengeText": "", "einheit": "", "zutat": "Paprikapulver"}, {"menge": null, "mengeText": "", "einheit": "", "zutat": "mediterrane Kräuter"}, {"menge": null, "mengeText": "etwas", "einheit": "", "zutat": "Olivenöl zum Braten"}]};
+
+const basisPortionen = rezeptDaten.basisPortionen;
+let aktuellePortionen = basisPortionen;
+
+function portionenAendern(aenderung) {
+
+    aktuellePortionen = Math.max(
+        1,
+        aktuellePortionen + aenderung
+    );
+
+    document.getElementById("portionen-auswahl").textContent =
+        aktuellePortionen;
+
+    document.getElementById("portionen-wert").textContent =
+        aktuellePortionen;
+
+    zutatenAktualisieren();
+}
+
+function zutatenAktualisieren() {
+    const liste = document.getElementById("zutaten-liste");
+    liste.innerHTML = "";
+
+    rezeptDaten.zutaten.forEach(zutat => {
+        let text = "";
+
+        if (zutat.menge !== null) {
+            const menge = zutat.menge *
+                aktuellePortionen / basisPortionen;
+
+            text += new Intl.NumberFormat("de-CH", {
+                maximumFractionDigits: 2
+            }).format(menge) + " ";
+        } else if (zutat.mengeText) {
+            text += zutat.mengeText + " ";
+        }
+
+        if (zutat.einheit) {
+            text += zutat.einheit + " ";
+        }
+
+        text += zutat.zutat;
+
+        const li = document.createElement("li");
+        li.textContent = text;
+        liste.appendChild(li);
+    });
+}
+</script>
+</body>
+</html>
